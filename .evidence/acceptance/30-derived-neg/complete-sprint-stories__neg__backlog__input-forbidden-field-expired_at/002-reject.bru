@@ -1,11 +1,11 @@
 meta {
-  name: complete-sprint-stories__neg__committed__input-forbidden-field-id#reject
+  name: complete-sprint-stories__neg__backlog__input-forbidden-field-expired_at#reject
   type: http
-  seq: 3
+  seq: 2
 }
 
 post {
-  url: {{host}}/sprint-plans/{{capture_9_1_1}}/backlog/confirmation
+  url: {{host}}/sprint-plans/{{capture_7_1_1}}/backlog
   body: json
   auth: none
 }
@@ -13,13 +13,14 @@ post {
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: 6d80047d-f18e-5648-8a0e-ed97af2a7ca5
-  x-evidence-asof: {{asOf_3}}
+  x-evidence-role: 72f5ec6e-678d-5ec2-b2a5-74d1260cf7db
+  x-evidence-asof: {{asOf_2}}
 }
 
 body:json {
   {
-    "id": "forged-value"
+    "expired_at": "forged-value",
+    "required_count": 2
   }
 }
 

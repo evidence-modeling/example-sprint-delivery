@@ -1,11 +1,11 @@
 meta {
-  name: complete-sprint-stories__neg__search__input-forbidden-field-id#reject
+  name: complete-sprint-stories__neg__committed__input-forbidden-field-request_id#reject
   type: http
-  seq: 4
+  seq: 3
 }
 
 post {
-  url: {{host}}/sprint-plans/{{capture_13_1_1}}/user-stories
+  url: {{host}}/sprint-plans/{{capture_9_1_1}}/backlog/confirmation
   body: json
   auth: none
 }
@@ -14,13 +14,12 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 6d80047d-f18e-5648-8a0e-ed97af2a7ca5
-  x-evidence-asof: {{asOf_4}}
+  x-evidence-asof: {{asOf_3}}
 }
 
 body:json {
   {
-    "id": "forged-value",
-    "story_key": "SEARCH-12"
+    "request_id": "forged-value"
   }
 }
 

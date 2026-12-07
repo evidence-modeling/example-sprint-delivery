@@ -1,11 +1,11 @@
 meta {
-  name: complete-sprint-stories__neg__accepted__input-forbidden-field-id#reject
+  name: complete-sprint-stories__neg__accepted__input-forbidden-field-confirmed_at#reject
   type: http
   seq: 7
 }
 
 post {
-  url: {{host}}/sprint-plans/{{capture_22_1_1}}/sprint-review/confirmation
+  url: {{host}}/sprint-plans/{{capture_19_1_1}}/sprint-review/confirmation
   body: json
   auth: none
 }
@@ -20,7 +20,7 @@ headers {
 body:json {
   {
     "accepted_count": 2,
-    "id": "forged-value"
+    "confirmed_at": "forged-value"
   }
 }
 
