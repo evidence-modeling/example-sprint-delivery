@@ -1,16 +1,18 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "1.0",
   "paths": {
+    "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
     "releaseDir": ".evidence/delivery/release",
     "rulesDir": ".evidence/model/rules",
-    "guideFile": ".evidence/acceptance/PLAN.md",
-    "triageFile": ".evidence/acceptance/plan/triage.json"
+    "manifestFile": ".evidence/acceptance/index/manifest.json",
+    "triageFile": ".evidence/acceptance/index/triage.json"
   },
   "model": {
     "id": "sprint-delivery",
     "name": "研发敏捷迭代交付",
     "version": "1.0.0",
+    "digest": "sha256:89a71a113da678c6c81c8f95cf559822e31fc08e6fd56cd1cb5a9de3b4bcdda3",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -131,87 +133,104 @@
       "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
     }
   },
-  "queue": [
+  "domainResources": {
+    "contexts": [],
+    "routes": [],
+    "seeds": []
+  },
+  "slices": [
     {
-      "id": "T00",
-      "kind": "foundation",
-      "title": "Build the shared backend foundation",
+      "sliceKey": "confirmConfirmationBacklog",
+      "routeId": "route.confirm.6532d0a5-1f5c-5ff1-b883-99ae4fccd044",
+      "method": "POST",
+      "path": "/sprint-plans/{contractId}/backlog/confirmation",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestBacklog"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0f4421c2058a796777af368703adae9eaa7bf776c686c00e3beae6f045cde519",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationBacklog.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationSprintReview",
+      "routeId": "route.confirm.5e4ad518-150f-5d1b-a9d7-4b40b596b95f",
+      "method": "POST",
+      "path": "/sprint-plans/{contractId}/sprint-review/confirmation",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestSprintReview"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:7ba17244dbb450279f1895b0cfef0bdf03df9cfb8280879ab0716f227f743ce7",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationSprintReview.json"
+    },
+    {
+      "sliceKey": "confirmConfirmationUserStory",
+      "routeId": "route.confirm.4bd11717-b411-5def-9ecf-edaeb99ebafe",
+      "method": "POST",
+      "path": "/sprint-plans/{contractId}/user-stories",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationBacklog"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:bd9721b5ad16b56de6a903f042f9b2da83437cdc781cb3ed11e3a366c090dd89",
+      "file": ".evidence/acceptance/index/slices/confirmConfirmationUserStory.json"
+    },
+    {
+      "sliceKey": "requestRequestBacklog",
+      "routeId": "route.request.87334273-f3cc-5d16-98ea-a9010014d457",
+      "method": "POST",
+      "path": "/sprint-plans/{contractId}/backlog",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractSprintPlan"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:a26e600062de78d23092f685c5ed2fd84340ffee8ffb95f27fc57527e3bb2d9d",
+      "file": ".evidence/acceptance/index/slices/requestRequestBacklog.json"
+    },
+    {
+      "sliceKey": "requestRequestSprintReview",
+      "routeId": "route.request.b62ac868-edc7-5dd9-a788-711fdf29b5b6",
+      "method": "POST",
+      "path": "/sprint-plans/{contractId}/sprint-review",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
+      "dependsOn": [
+        "confirmConfirmationUserStory"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:91ef9399c6ebd0fedd4ee5fef99019e11851bf10454037108d5f6aaeff622277",
+      "file": ".evidence/acceptance/index/slices/requestRequestSprintReview.json"
+    },
+    {
+      "sliceKey": "signContractSprintPlan",
+      "routeId": "route.sign.add8c65a-297f-5e90-9c89-b9ee9a2df439",
+      "method": "POST",
+      "path": "/sprint-plans",
+      "contextRef": "0e734d86-6623-589b-8f66-9e064000d5e0",
+      "tier": "smoke",
       "dependsOn": [],
-      "file": ".evidence/acceptance/plan/tasks/T00-foundation.json"
-    },
-    {
-      "id": "S01",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans",
-      "dependsOn": [
-        "T00"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S01-sprint-plans.json"
-    },
-    {
-      "id": "S02",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans/{contractId}/backlog",
-      "dependsOn": [
-        "S01"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S02-sprint-plans-contractid-backlog.json"
-    },
-    {
-      "id": "S03",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans/{contractId}/backlog/confirmation",
-      "dependsOn": [
-        "S02"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S03-sprint-plans-contractid-backlog-confirmation.json"
-    },
-    {
-      "id": "S04",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans/{contractId}/user-stories",
-      "dependsOn": [
-        "S03"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S04-sprint-plans-contractid-user-stories.json"
-    },
-    {
-      "id": "S05",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans/{contractId}/sprint-review",
-      "dependsOn": [
-        "S04"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S05-sprint-plans-contractid-sprint-review.json"
-    },
-    {
-      "id": "S06",
-      "kind": "slice",
-      "tier": "smoke",
-      "title": "Implement POST /sprint-plans/{contractId}/sprint-review/confirmation",
-      "dependsOn": [
-        "S05"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/S06-sprint-plans-contractid-sprint-review-confirmation.json"
-    },
-    {
-      "id": "G99",
-      "kind": "gate",
-      "title": "Run the layered acceptance gates",
-      "dependsOn": [
-        "S01",
-        "S02",
-        "S03",
-        "S04",
-        "S05",
-        "S06"
-      ],
-      "file": ".evidence/acceptance/plan/tasks/G99-gates.json"
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:115e9a095e0f99da40521fb434d7efd7cc875ad2d8359352eb40b435c7a3709f",
+      "file": ".evidence/acceptance/index/slices/signContractSprintPlan.json"
     }
+  ],
+  "gates": {
+    "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
+    "happy": null,
+    "authoredNegative": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 30-derived-neg -r --env test)"
+  },
+  "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
+  "unexercisedPostRoutes": [],
+  "limitations": [
+    "派生属性 confirmation.backlog.request_id、confirmation.user-story.backlog_id、request.backlog.expired_at、request.sprint-review.expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ]
 }

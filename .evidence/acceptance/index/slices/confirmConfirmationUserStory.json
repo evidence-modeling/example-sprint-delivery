@@ -1,11 +1,10 @@
 {
-  "id": "S04",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationUserStory",
   "tier": "smoke",
-  "title": "Implement POST /sprint-plans/{contractId}/user-stories",
   "dependsOn": [
-    "S03"
+    "confirmConfirmationBacklog"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "complete-sprint-stories",
     "flowFolder": "00-smoke/flow-001",

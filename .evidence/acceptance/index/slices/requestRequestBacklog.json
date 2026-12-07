@@ -1,11 +1,10 @@
 {
-  "id": "S02",
-  "kind": "slice",
+  "sliceKey": "requestRequestBacklog",
   "tier": "smoke",
-  "title": "Implement POST /sprint-plans/{contractId}/backlog",
   "dependsOn": [
-    "S01"
+    "signContractSprintPlan"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "complete-sprint-stories",
     "flowFolder": "00-smoke/flow-001",

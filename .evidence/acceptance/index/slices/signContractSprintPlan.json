@@ -1,11 +1,8 @@
 {
-  "id": "S01",
-  "kind": "slice",
+  "sliceKey": "signContractSprintPlan",
   "tier": "smoke",
-  "title": "Implement POST /sprint-plans",
-  "dependsOn": [
-    "T00"
-  ],
+  "dependsOn": [],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "complete-sprint-stories",
     "flowFolder": "00-smoke/flow-001",

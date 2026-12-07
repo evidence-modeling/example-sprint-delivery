@@ -1,11 +1,10 @@
 {
-  "id": "S05",
-  "kind": "slice",
+  "sliceKey": "requestRequestSprintReview",
   "tier": "smoke",
-  "title": "Implement POST /sprint-plans/{contractId}/sprint-review",
   "dependsOn": [
-    "S04"
+    "confirmConfirmationUserStory"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "complete-sprint-stories",
     "flowFolder": "00-smoke/flow-001",
