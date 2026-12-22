@@ -1,13 +1,12 @@
 # 研发敏捷迭代交付
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
 
 ```sh
-pnpm install
-pnpm examples:fetch sprint-delivery
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
 ```
 
 ## 业务背景
@@ -30,14 +29,15 @@ pnpm nx build cli
 
 ## 运行案例
 
-先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
+在仓库根目录运行以下命令。
 
 ```sh
-pnpm evidence check --workspace examples/sprint-delivery --scope 0e734d86-6623-589b-8f66-9e064000d5e0
-pnpm evidence story --workspace examples/sprint-delivery --flow complete-sprint-stories
-pnpm evidence export --workspace examples/sprint-delivery --verify
+scripts/evidence check --workspace . --scope 0e734d86-6623-589b-8f66-9e064000d5e0
+scripts/evidence story --workspace . --flow complete-sprint-stories
+scripts/evidence export --workspace . --verify
+node --test scripts/model.test.mjs
 ```
 
 ## 在桌面端体验
 
-打开 `examples/sprint-delivery`，按 `Cmd/Ctrl+3` 进入业务流。播放 `complete-sprint-stories`，查看两份用户故事确认的清单编号。选中评审申请，推演只完成一个故事时还缺哪项交付。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `.`，按 `Cmd/Ctrl+3` 进入业务流。播放 `complete-sprint-stories`，查看两份用户故事确认的清单编号。选中评审申请，推演只完成一个故事时还缺哪项交付。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
